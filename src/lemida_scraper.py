@@ -37,7 +37,7 @@ _HEADERS = {
 
 def get_saved_token():
     """Return the Moodle API token from .env, or None if not set."""
-    load_dotenv(os.path.join(_PROJECT_ROOT, "config", ".env"), override=True)
+    load_dotenv(ENV_FILE, override=True)
     token = os.getenv("MOODLE_TOKEN", "").strip()
     return token if token else None
 
