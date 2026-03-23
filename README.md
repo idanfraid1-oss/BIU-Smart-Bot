@@ -62,46 +62,6 @@ Or double-click `scripts/run_app.vbs` for a silent launch (Windows).
 
 ---
 
-## 📁 Project Structure
-
-```
-BIU-Smart-Bot/
-├── src/                  # Source code
-│   ├── gui.py            # Main dashboard UI
-│   ├── lemida_scraper.py # Moodle API scraper
-│   ├── main.py           # Background Gmail bot
-│   ├── gmail_client.py   # Gmail API wrapper
-│   ├── summarizer.py     # AI email summarizer
-│   └── auth.py           # Google OAuth handler
-├── config/               # Configuration (gitignored)
-│   ├── .env              # API keys & tokens
-│   ├── credentials.json  # Google OAuth credentials
-│   └── token.json        # Google auth token
-├── data/                 # Runtime data (gitignored)
-│   └── lemida_tasks.json # Cached task data
-├── scripts/              # Windows launchers
-│   ├── run_app.vbs       # Launch dashboard
-│   ├── run_bot.vbs       # Start background bot
-│   └── stop_bot.vbs      # Stop background bot
-├── .env.example          # Template for config/.env
-├── .gitignore            # Hides secrets & runtime files
-├── requirements.txt      # Python dependencies
-└── README.md             # This file
-```
-
----
-
-## 🔒 Security
-
-All sensitive files are **gitignored** and never pushed:
-- `config/.env` — API keys
-- `config/credentials.json` — Google OAuth secrets
-- `config/token.json` — auth tokens
-- `data/lemida_tasks.json` — personal task data
-- `lemida_profile/` — browser session data
-
----
-
 ## 🤝 Contributing
 
 1. Fork the repo
