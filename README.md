@@ -118,4 +118,4 @@ MIT — free to use, modify, and share.
 
 ---
 
-Built with ❤️ for BIU students.
+Built for BIU students.
