@@ -153,6 +153,21 @@ def api_get_assignments(token: str, course_ids: list) -> dict:
         params[f"courseids[{i}]"] = cid
     return _api_call(token, "mod_assign_get_assignments", params)
 
+def api_get_submission_status(token: str, assign_id: int) -> str:
+    """Check the submission status for a specific assignment."""
+    params = {"assignid": assign_id}
+    try:
+        # פנייה ל-API של Moodle לקבלת סטטוס הגשה
+        result = _api_call(token, "mod_assign_get_submission_status", params)
+        
+        # בדיקה האם יש הגשה בסטטוס 'submitted'
+        last_attempt = result.get("lastattempt", {})
+        submission = last_attempt.get("submission", {})
+        status = submission.get("status", "new")
+        
+        return status # מחזיר 'submitted', 'draft', או 'new'
+    except Exception:
+        return "unknown"
 
 def api_get_calendar_events(token: str) -> dict:
     """Get upcoming calendar events (deadlines)."""
@@ -443,6 +458,15 @@ def scrape_tasks() -> list:
                 due_str = datetime.fromtimestamp(due_ts).strftime("%d/%m/%Y %H:%M") if due_ts else ""
                 uploaded_str = datetime.fromtimestamp(uploaded_ts).strftime("%d/%m/%Y") if uploaded_ts else ""
 
+                # --- התוספת שלנו מתחילה כאן ---
+                # בדיקה האם המטלה הוגשה באתר
+                moodle_status = api_get_submission_status(token, assign.get("id"))
+                
+                # קביעת הסטטוס ההתחלתי
+                is_submitted = (moodle_status == "submitted")
+                initial_status = "done" if is_submitted else "not_started"
+                # ------------------------
+
                 task = {
                     "id": a_id,
                     "title": title,
@@ -453,7 +477,8 @@ def scrape_tasks() -> list:
                     "due_date": due_str,
                     "uploaded_timestamp": uploaded_ts,
                     "uploaded_date": uploaded_str,
-                    "status": "not_started",
+                    "status": initial_status, # משתמש בסטטוס שזיהינו
+                    "is_locked": is_submitted, # שדה חדש לסימון נעילה
                     "priority": _compute_priority(due_ts),
                     "user_priority": None,
                 }
@@ -506,6 +531,20 @@ def scrape_tasks() -> list:
         print(f"Calendar check skipped: {e}")
 
     # Step 5: Sort by due date (soonest first)
+    # Step 4.5: Filter out tasks overdue by more than 30 days
+    import time
+    current_time = time.time()
+    thirty_days_in_seconds = 30 * 24 * 60 * 60 # חישוב 30 ימים בשניות
+
+    filtered_tasks = []
+    for t in tasks_found:
+        due = t.get("due_timestamp", 0)
+        # אם יש תאריך הגשה, והוא עבר ביותר מ-30 ימים - נדלג על המטלה
+        if due > 0 and (current_time - due) > thirty_days_in_seconds:
+            continue
+        filtered_tasks.append(t)
+    
+    tasks_found = filtered_tasks
     tasks_found.sort(key=lambda t: t.get("due_timestamp", 0) or float('inf'))
 
     # Step 6: Merge with existing local tracking (preserve status, priority, completion)
