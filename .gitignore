@@ -1,0 +1,41 @@
+# ── Secrets & Credentials ─────────────────────────
+config/.env
+config/credentials.json
+config/token.json
+
+# ── Runtime Data ──────────────────────────────────
+data/lemida_tasks.json
+
+# ── Browser Profile (large, user-specific) ────────
+lemida_profile/
+
+# ── Python ────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# ── IDE / Editor ──────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS Files ──────────────────────────────────────
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# ── Gemini Agent (dev only) ───────────────────────
+.gemini/
+.agent/
+.agents/
+_agent/
+_agents/
+tools/
+
+# ── Misc ──────────────────────────────────────────
+*.log
+*.bak
