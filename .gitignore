@@ -1,3 +1,8 @@
+# ── Build Artifacts ───────────────────────────────
+dist/
+build/
+*.spec
+
 # ── Secrets & Credentials ─────────────────────────
 config/.env
 config/credentials.json

@@ -14,18 +14,13 @@ import requests
 from datetime import datetime
 from dotenv import load_dotenv, set_key
 
-# Project root is one level up from src/
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+from paths import PROJECT_ROOT, PROFILE_DIR, TASKS_FILE, ENV_FILE
 
-load_dotenv(os.path.join(_PROJECT_ROOT, "config", ".env"))
+load_dotenv(ENV_FILE)
 
 BASE_URL = "https://lemida.biu.ac.il"
 TOKEN_ENDPOINT = f"{BASE_URL}/login/token.php"
 API_ENDPOINT = f"{BASE_URL}/webservice/rest/server.php"
-
-PROFILE_DIR = os.path.join(_PROJECT_ROOT, "lemida_profile")
-TASKS_FILE = os.path.join(_PROJECT_ROOT, "data", "lemida_tasks.json")
-ENV_FILE = os.path.join(_PROJECT_ROOT, "config", ".env")
 
 # Browser-like headers required to bypass BIU's Azure WAF
 _HEADERS = {

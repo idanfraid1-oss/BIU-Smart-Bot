@@ -4,13 +4,10 @@ from google.auth.transport.requests import Request
 from google.oauth2.credentials import Credentials
 from google_auth_oauthlib.flow import InstalledAppFlow
 
+from paths import TOKEN_PATH as _TOKEN_PATH, CREDS_PATH as _CREDENTIALS_PATH
+
 # If modifying these scopes, delete the file token.json.
 SCOPES = ['https://www.googleapis.com/auth/gmail.readonly']
-
-# Project root is one level up from src/
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_TOKEN_PATH = os.path.join(_PROJECT_ROOT, "config", "token.json")
-_CREDENTIALS_PATH = os.path.join(_PROJECT_ROOT, "config", "credentials.json")
 
 def get_credentials():
     """Shows basic usage of the Gmail API.

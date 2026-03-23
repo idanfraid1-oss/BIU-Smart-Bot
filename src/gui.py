@@ -15,6 +15,9 @@ import re
 import customtkinter as ctk
 import psutil
 
+from paths import ensure_dirs
+ensure_dirs()  # Create config/ and data/ on first run
+
 from auth import get_credentials
 from lemida_scraper import (
     check_login_status, manual_login, scrape_tasks,

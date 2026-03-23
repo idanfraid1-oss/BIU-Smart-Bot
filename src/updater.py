@@ -12,9 +12,10 @@ import shutil
 import requests
 import threading
 from version import __version__, REPO_OWNER, REPO_NAME
+from paths import PROJECT_ROOT
 
 _API = f"https://api.github.com/repos/{REPO_OWNER}/{REPO_NAME}"
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_PROJECT_ROOT = PROJECT_ROOT
 
 # Files/dirs that should NEVER be overwritten during update
 _PROTECTED = {

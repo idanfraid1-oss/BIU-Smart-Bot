@@ -5,9 +5,7 @@ import sys
 from datetime import datetime
 from dotenv import load_dotenv
 
-# Ensure src/ is on the path for imports
-_PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_ENV_PATH = os.path.join(_PROJECT_ROOT, "config", ".env")
+from paths import ENV_FILE as _ENV_PATH
 
 from auth import get_credentials
 from gmail_client import get_recent_bar_ilan_emails
