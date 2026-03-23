@@ -322,7 +322,11 @@ class GmailBotApp(ctk.CTk):
 
     # ── Lemida logic ──────────────────────────────────────────────────────
     def _init_lemida(self):
-        self.after(0, self._set_lem_ui, check_login_status())
+        try:
+            result = check_login_status()
+        except Exception:
+            result = False
+        self.after(0, self._set_lem_ui, result)
 
     def _set_lem_ui(self, ok):
         self.lemida_logged_in = ok
